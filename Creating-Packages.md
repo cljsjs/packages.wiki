@@ -45,7 +45,7 @@ on freenode or submitting an issue here.
    (css, images) that ship with the JS library can be added to the
    common directory.
 
-1. **Add `boot.build` and `README.md` files**
+1. **Add `build.boot` and `README.md` files**
 
    These can be copied from existing packages to get started.
 
