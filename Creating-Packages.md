@@ -106,7 +106,9 @@ on freenode or submitting an issue here.
 
    The [boot-cljsjs](https://github.com/cljsjs/boot-cljsjs) project
    aims to provide a comprehensive set of helpers to make the process
-   described above as effortless as possible. If you run:
+   described above as effortless as possible. Install boot by [following
+   the instructions on the project homepage](https://github.com/boot-clj/boot),
+   then run:
 
         boot -d cljsjs/boot-cljsjs -h
 
