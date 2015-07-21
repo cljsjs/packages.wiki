@@ -1,4 +1,4 @@
-The `:foreign-libs` feature provided by Clojurescript. Does not have
+The `:foreign-libs` feature provided by Clojurescript does not have
 any support for non-JavaScript files like CSS files and images.
 
 Many JavaScript libraries depend on additional assets like CSS and
