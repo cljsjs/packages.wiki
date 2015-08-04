@@ -5,7 +5,7 @@ To use cljsjs packages, simply add
 Then in one of your `:main` namespaces do
 ```clojure
 (ns application.core
-  (:require cljsjs.{name of the lib}))
+  (:require cljsjs.{name}))
 ```
 
 Note that for some packages, you could need other dependencies. This should be mentioned in the package read-me.
