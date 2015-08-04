@@ -2,7 +2,7 @@ To use cljsjs packages, just add
 
 `[cljsjs/{name of the lib} "{version-number}"]` to your project.clj `:dependencies`. 
 
-Then in one of your :main namespaces do
+Then in one of your `:main` namespaces do
 ```clojure
 (ns application.core
   (:require cljsjs.{name of the lib}))
