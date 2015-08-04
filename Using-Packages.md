@@ -1,4 +1,4 @@
-To use cljsjs packages, just add
+To use cljsjs packages, simply add
 
 `[cljsjs/{name of the lib} "{version-number}"]` to your project.clj `:dependencies`. 
 
