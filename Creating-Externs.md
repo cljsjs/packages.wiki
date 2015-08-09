@@ -76,6 +76,10 @@ var foo;
 - [Advanced Compilation and Externs](https://developers.google.com/closure/compiler/docs/api-tutorial3#externs)
 - [Annotating Javascript for the Closure Compiler](https://developers.google.com/closure/compiler/docs/js-for-compiler)
 - [Externs for Common Libraries](https://github.com/google/closure-compiler/wiki/Externs-For-Common-Libraries)
+
+## Extern Generators
+
+- [Generator written in ClojureScript](https://github.com/jmmk/javascript-externs-generator)
 - [Generate externs automatically](http://www.dotnetwise.com/Code/Externs/index.html)
 
 ## Open Questions
