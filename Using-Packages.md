@@ -37,5 +37,5 @@ To use this package from ClojureScript, you might do something like this:
   ;; the dot on the end is the usual Clojure interop syntax: (Constructor. constructor-arg constructor-arg)
   (let [converter (js/Showdown.converter.)]    
     ;; methods you call will generally need to be called out as prototype values in the externs
-    (.makeHtml markdown)))
+    (.makeHtml converter markdown)))
 ```
