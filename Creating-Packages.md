@@ -135,6 +135,9 @@ on freenode or submitting an issue here.
 
         boot package build-jar
 
+   This will install the jar to your local `~/.m2` repository. The dependency
+   information will be inserted into the packages README file. You can add that
+   to the `:dependencies` vector in your `build.boot` or `project.clj`.
    Try to require it in a ClojureScript project and see that the expected
    global variables (eg `js/React`) exist in the compiled build's
    page. For best results, test with both `{:optimizations :none}` and
