@@ -9,154 +9,153 @@ The following list goes through the process, step-by-step.  If you
 encounter any problems, consider asking for help at `#clojurescript`
 on freenode or submitting an issue here.
 
-1. **Fork this repository and create a branch**
+## 1. Fork this repository and create a branch
 
-   You'll do your work in this branch in order to submit the package later.
+You'll do your work in this branch in order to submit the package later.
 
-1. **Find the library's source code**
+## 2. Find the library's source code
 
-   This will usually be via a service like GitHub, CDNJS or the
-   library's homepage. A zip file with the source is fine.
+This will usually be via a service like GitHub, CDNJS or the
+library's homepage. A zip file with the source is fine.
 
-1. **Create a directory structure for the package**
+## 3. Create a directory structure for the package
 
-   Use the library's name (without "js" or ".js") as the top-level
-   directory and create the following directory structure:
+Use the library's name (without "js" or ".js") as the top-level
+directory and create the following directory structure:
 
-        └── resources
-            └── cljsjs
-                └── <library-name>
-                    └── common
+    └── resources
+        └── cljsjs
+            └── <library-name>
+                └── common
 
-1. **Add an externs file for the library**
+## 4. Add an externs file for the library
 
-   If you aren't familiar with externs, read about [what they are and how
-   to create them](https://github.com/cljsjs/packages/wiki/Creating-Externs).
+If you aren't familiar with externs, read about [what they are and how
+to create them](https://github.com/cljsjs/packages/wiki/Creating-Externs).
 
-   Add your externs file to the following location:
+Add your externs file to the following location:
 
-        └── resources
-            └── cljsjs
-                └── <library-name>
-                    └── common
-                        └── <library-name>.ext.js
+    └── resources
+        └── cljsjs
+            └── <library-name>
+                └── common
+                    └── <library-name>.ext.js
 
-   **Note:** In addition to your externs file, any additional assets
-   (css, images) that ship with the JS library can be added to the
-   common directory.
+**Note:** In addition to your externs file, any additional assets
+(css, images) that ship with the JS library can be added to the
+common directory.
 
-1. **Add `build.boot` and `README.md` files**
+## 5. Add `build.boot` and `README.md` files
 
-   These can be copied from existing packages to get started.
+These can be copied from existing packages to get started.
 
-   5.1 `build.boot`
+### 5.1 `build.boot`
 
-   This file will describe how the package can be built and should reside
-   in the library's top-level directory.
+This file will describe how the package can be built and should reside
+in the library's top-level directory.
 
-   All builds should minimally contain the following:
+All builds should minimally contain the following:
 
-    - Version vars:
+- Version vars:
+```
+(def +lib-version+ "x.y.z")
+(def +version+ (str +lib-version+ "-0"))
+```
 
-      ```
-      (def +lib-version+ "x.y.z")
-      (def +version+ (str +lib-version+ "-0"))
-      ```
+The names of vars should be these, as our build script uses simple regex to parse versions from build.boot files.
+The lib version should be exactly the same as version used by the library. You can use `+lib-version+` var to construct the URL to be downloaded. Cljsjs version (used for Clojars) is based on lib version with a build identifier appended.
 
-      The names of vars should be these, as our build script uses simple regex to parse versions from build.boot files.
-      The lib version should be exactly the same as version used by the library. You can use `+lib-version+` var to construct the URL to be downloaded. Cljsjs version (used for Clojars) is based on lib version with a build identifier appended.
-    - Version of cljsjs package: `(def +version+ (str +lib-version+ "-0"))`
-        - We append an cljsjs build number to library versions
-    - a **pom file** `(task-options! pom {...})`
-    - a **package task** `(deftask package [] ...)`
-      See next step for details.
+- Version of cljsjs package: `(def +version+ (str +lib-version+ "-0"))`
+    - We append an cljsjs build number to library versions
+- a **pom file** `(task-options! pom {...})`
+- a **package task** `(deftask package [] ...)`
 
-   5.2 `README.md`
+See next step for details.
 
-   This file should reside in the library's top-level directory and
-   contain the following:
+### 5.2 `README.md`
 
-    - the package's name and a placeholder for the version number.
-    - any specific instructions for its usage
+This file should reside in the library's top-level directory and
+contain the following:
 
-   **Consult existing library packages for examples.**
+- the package's name and a placeholder for the version number.
+- any specific instructions for its usage
 
-1. **Writing the `package` task**
+**Consult existing library packages for examples.**
 
-   After running the `package` task in any CLJSJS package, you should
-   have a new `target` package directory looking like this:
+## 6. Writing the `package` task
 
-        target/
-        ├── cljsjs
-        │   └── <library-name>
-        │       ├── common
-        │       │   └── <library-name>.ext.js
-        │       ├── development
-        │       │   └── <library-name>.inc.js
-        │       └── production
-        │            └── <library-name>.min.inc.js
-        └── deps.cljs
+After running the `package` task in any CLJSJS package, you should
+have a new `target` package directory looking like this:
 
-   File details:
+    target/
+    ├── cljsjs
+    │   └── <library-name>
+    │       ├── common
+    │       │   └── <library-name>.ext.js
+    │       ├── development
+    │       │   └── <library-name>.inc.js
+    │       └── production
+    │            └── <library-name>.min.inc.js
+    └── deps.cljs
 
-   - `*.inc.js` and `*.min.inc.js` were copied from a downloaded file
-   - `*.ext.js` was copied from your resources directory
-   - `deps.cljs` was generated by boot, and required by cljs compiler
+File details:
 
-   Thus, the package task basically needs to be a program doing the
-   following:
+- `*.inc.js` and `*.min.inc.js` were copied from a downloaded file
+- `*.ext.js` was copied from your resources directory
+- `deps.cljs` was generated by boot, and required by cljs compiler
 
-   - **download** your library from a URL, verify checksum, and unzip if needed
-   - **move** downloaded files to the target directory
-   - **minify** files from the target directory to another location in target
-   - directory **generate** the deps.cljs
+Thus, the package task basically needs to be a program doing the following:
 
-   The [boot-cljsjs](https://github.com/cljsjs/boot-cljsjs) project
-   aims to provide a comprehensive set of helpers to make the process
-   described above as effortless as possible. Install boot by [following
-   the instructions on the project homepage](https://github.com/boot-clj/boot),
-   then run:
+- **download** your library from a URL, verify checksum, and unzip if needed
+- **move** downloaded files to the target directory
+- **minify** files from the target directory to another location in target
+- directory **generate** the deps.cljs
 
-        boot -d cljsjs/boot-cljsjs -h
+The [boot-cljsjs](https://github.com/cljsjs/boot-cljsjs) project
+aims to provide a comprehensive set of helpers to make the process
+described above as effortless as possible. Install boot by [following
+the instructions on the project homepage](https://github.com/boot-clj/boot),
+then run:
 
-   Boot will print all available tasks and the last section of tasks should
-   contain tasks that belong to `boot-cljsjs`. It will look like this:
+    boot -d cljsjs/boot-cljsjs -h
 
-        checksum                   No description provided.
-        deps-cljs                  Creates a deps.cljs file based on information in the files...
-        download                   No description provided.
-        minify                     Minifies .js and .css files based on their file extension
-        unzip                      No description provided.
+Boot will print all available tasks and the last section of tasks should
+contain tasks that belong to `boot-cljsjs`. It will look like this:
 
-   Using commands like `boot -d cljsjs/boot-cljsjs deps-cljs --help`
-   you can print more information about each of those tasks.
+    checksum                   No description provided.
+    deps-cljs                  Creates a deps.cljs file based on information in the files...
+    download                   No description provided.
+    minify                     Minifies .js and .css files based on their file extension
+    unzip                      No description provided.
 
-   > Note that the `-d cljsjs/boot-cljsjs` is only neccessary if it's
-   > not specified as a dependency by your `build.boot` file already.
+Using commands like `boot -d cljsjs/boot-cljsjs deps-cljs --help`
+you can print more information about each of those tasks.
 
-   **Also ensure that `cljsjs/boot-cljsjs` is up to date by running `boot show -u`.**
+> Note that the `-d cljsjs/boot-cljsjs` is only neccessary if it's
+> not specified as a dependency by your `build.boot` file already.
 
-1. **Install your package locally and try it out**
+**Also ensure that `cljsjs/boot-cljsjs` is up to date by running `boot show -u`.**
 
-   You can try to locally install your package now with the following command:
+## 7. Install your package locally and try it out
 
-        boot package build-jar
+You can try to locally install your package now with the following command:
 
-   This will install the jar to your local `~/.m2` repository. The dependency
-   information will be inserted into the packages README file. You can add that
-   to the `:dependencies` vector in your `build.boot` or `project.clj`.
-   Try to require it in a ClojureScript project (eg. `(:require cljsjs.react)`) and see that the expected
-   global variables (eg. `js/React`) exist in the compiled build's
-   page. For best results, test with both `{:optimizations :none}` and
-   `{:optimizations :advanced}` compilations.
+    boot package build-jar
 
-   > It's **really** important to run `boot package build-jar`. The package
-   > task downloads JavaScript files you want in the jar, thus if you omit
-   > it those files will be missing in the jar.
+This will install the jar to your local `~/.m2` repository. The dependency
+information will be inserted into the packages README file. You can add that
+to the `:dependencies` vector in your `build.boot` or `project.clj`.
+Try to require it in a ClojureScript project (eg. `(:require cljsjs.react)`) and see that the expected
+global variables (eg. `js/React`) exist in the compiled build's
+page. For best results, test with both `{:optimizations :none}` and
+`{:optimizations :advanced}` compilations.
 
-1. **Submit a Pull Request**
+> It's **really** important to run `boot package build-jar`. The package
+> task downloads JavaScript files you want in the jar, thus if you omit
+> it those files will be missing in the jar.
 
-   That's it! Thank you for making the effort! Please do open issues
-   if you have any suggestions how to improve the packaging process or
-   have other ideas you'd like to discuss.
+## 8. Submit a Pull Request
 
+That's it! Thank you for making the effort! Please do open issues
+if you have any suggestions how to improve the packaging process or
+have other ideas you'd like to discuss.
