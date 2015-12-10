@@ -56,10 +56,17 @@ on freenode or submitting an issue here.
 
    All builds should minimally contain the following:
 
-    - a **version** `(def +version+ "X.Y.Z-0")`
-      We use the library's version for the first semver digits
-      major.minor.patch and we append a hyphen and a cljsjs revision
-      count (starting at zero).
+    - Version vars:
+
+      ```
+      (def +lib-version+ "x.y.z")
+      (def +version+ (str +lib-version+ "-0"))
+      ```
+
+      The names of vars should be these, as our build script uses simple regex to parse versions from build.boot files.
+      The lib version should be exactly the same as version used by the library. You can use `+lib-version+` var to construct the URL to be downloaded. Cljsjs version (used for Clojars) is based on lib version with a build identifier appended.
+    - Version of cljsjs package: `(def +version+ (str +lib-version+ "-0"))`
+        - We append an cljsjs build number to library versions
     - a **pom file** `(task-options! pom {...})`
     - a **package task** `(deftask package [] ...)`
       See next step for details.
