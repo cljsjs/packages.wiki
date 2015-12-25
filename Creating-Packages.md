@@ -138,7 +138,7 @@ you can print more information about each of those tasks.
 
 You can try to locally install your package now with the following command:
 
-    boot package build-jar
+    boot package pom jar install
 
 This will install the jar to your local `~/.m2` repository. The dependency
 information will be inserted into the packages README file. You can add that
@@ -148,7 +148,7 @@ global variables (eg. `js/React`) exist in the compiled build's
 page. For best results, test with both `{:optimizations :none}` and
 `{:optimizations :advanced}` compilations.
 
-> It's **really** important to run `boot package build-jar`. The package
+> It's **really** important to run `boot package pom jar install`. The package
 > task downloads JavaScript files you want in the jar, thus if you omit
 > it those files will be missing in the jar.
 
