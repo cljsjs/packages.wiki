@@ -31,5 +31,5 @@ is meant to document and discuss ongoing efforts in this area.
 [less4clj](https://github.com/Deraen/less4clj) and [sass4clj](https://github.com/Deraen/sass4clj) can import files directly from classpath. This makes it easy to embed files from jar dependencies in CSS.
 
 ```less
-@import "cljsjs/production/fixed-data-table.min.inc.css";
+@import (inline) "cljsjs/production/fixed-data-table.min.inc.css";
 ```
