@@ -79,7 +79,7 @@ var foo;
 
 ## Extern Generators
 
-- [Generator written in ClojureScript](https://github.com/jmmk/javascript-externs-generator)
+- [Generator written in ClojureScript](https://github.com/jmmk/javascript-externs-generator) **(recommended)**
 - [Generate externs automatically](http://www.dotnetwise.com/Code/Externs/index.html)
 
 ## Open Questions
