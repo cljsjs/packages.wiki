@@ -36,6 +36,6 @@ is meant to document and discuss ongoing efforts in this area.
 @import (inline) "cljsjs/production/fixed-data-table.min.inc.css";
 ```
 
-## Serving files directly
+## Ring middleware
 
 [Ring-cljsjs](https://github.com/Deraen/ring-cljsjs)
