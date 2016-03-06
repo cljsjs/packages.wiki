@@ -35,3 +35,7 @@ is meant to document and discuss ongoing efforts in this area.
 // http://lesscss.org/features/#import-directives-feature
 @import (inline) "cljsjs/production/fixed-data-table.min.inc.css";
 ```
+
+## Serving files directly
+
+[Ring-cljsjs](https://github.com/Deraen/ring-cljsjs)
