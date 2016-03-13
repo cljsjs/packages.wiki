@@ -138,7 +138,7 @@ you can print more information about each of those tasks.
 
 You can try to locally install your package now with the following command:
 
-    boot package pom jar install
+    boot package install target
 
 This will install the jar to your local `~/.m2` repository. The dependency
 information will be inserted into the packages README file. You can add that
