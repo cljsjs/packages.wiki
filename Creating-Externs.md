@@ -63,7 +63,7 @@ var foo;
 - [d3 externs](https://github.com/cljsjs/packages/blob/master/d3/resources/cljsjs/d3/common/d3.ext.js)
 - [firebase externs](https://github.com/cljsjs/packages/blob/master/firebase/resources/cljsjs/common/firebase.ext.js)
 - [hammer externs](https://github.com/cljsjs/packages/blob/master/hammer/resources/cljsjs/common/hammer.ext.js)
-- [jquery externs](https://github.com/cljsjs/packages/blob/master/jquery/resources/cljsjs/common/jquery.ext.js)
+- [jquery 2 externs](https://github.com/cljsjs/packages/blob/master/jquery_2/resources/cljsjs/common/jquery.ext.js)
 - [moment externs](https://github.com/cljsjs/packages/blob/master/moment/resources/cljsjs/common/moment.ext.js)
 - [openlayers externs](https://github.com/cljsjs/packages/blob/master/openlayers/resources/cljsjs/common/openlayers.ext.js)
 - [pikaday externs](https://github.com/cljsjs/packages/blob/master/pikaday/resources/cljsjs/common/pikaday.ext.js)
