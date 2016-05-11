@@ -56,6 +56,16 @@ Foo.prototype.bar = function() {};
 var foo;
 ```
 
+## Document the extern creation process
+
+It is useful to documentate the method you use to create the externs so that others will be able to update the extern if necessary. A good place for the documentation is the extern file itself.
+
+Here are two examples:
+
+- [react-grid-layout extern](https://github.com/cljsjs/packages/blob/master/react-grid-layout/resources/cljsjs/react-grid-layout/common/react-grid-layout.ext.js
+) created using generator
+- [bcrypt extern](https://github.com/cljsjs/packages/blob/master/bcrypt/resources/cljsjs/bcrypt/common/bcrypt.ext.js) from upstream project but modified
+
 ## Examples
 
 - [chance externs](https://github.com/cljsjs/packages/blob/master/chance/resources/cljsjs/common/chance.ext.js)
