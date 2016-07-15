@@ -148,7 +148,7 @@ global variables (eg. `js/React`) exist in the compiled build's
 page. For best results, test with both `{:optimizations :none}` and
 `{:optimizations :advanced}` compilations.
 
-> It's **really** important to run `boot package pom jar install`. The package
+> It's **really** important to run `boot package install`. The package
 > task downloads JavaScript files you want in the jar, thus if you omit
 > it those files will be missing in the jar.
 
