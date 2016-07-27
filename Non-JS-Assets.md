@@ -26,6 +26,25 @@ is meant to document and discuss ongoing efforts in this area.
     <link rel="stylesheet" type="text/css" href="cljsjs/c3/common/c3.min.css">
     ```
 
+## `from-jars` task
+
+A minimal layer over the `sift` task above intended to take full paths as arguments.
+
+```
+(deftask from-jars
+  "Import files from jars (e.g. CLJSJS) and move them to the desired location in the fileset."
+  [i imports IMPORT #{[sym str str]} "Tuples describing imports: [jar-symbol path-in-jar target-path]"]
+  (let [add-jar-args (into {} (for [[j p]   imports] [j (re-pattern (str "^" p "$"))]))
+        move-args    (into {} (for [[_ p t] imports] [(re-pattern (str "^" p "$")) t]))]
+    (sift :add-jar add-jar-args :move move-args)))
+
+(task-options!
+ from-jars {:imports #{['cljsjs/emojione
+                        "cljsjs/emojione/common/sprites/emojione.sprites.svg"
+                        "public/img/emojione.sprites.svg"]}})
+```
+
+
 ## Importing using Less/Sass compiler
 
 [less4clj](https://github.com/Deraen/less4clj) and [sass4clj](https://github.com/Deraen/sass4clj) can import files directly from classpath. This makes it easy to embed files from jar dependencies in CSS.
