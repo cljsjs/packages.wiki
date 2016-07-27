@@ -30,7 +30,7 @@ is meant to document and discuss ongoing efforts in this area.
 
 A minimal layer over the `sift` task above intended to take full paths as arguments.
 
-```
+```clojure
 (deftask from-jars
   "Import files from jars (e.g. CLJSJS) and move them to the desired location in the fileset."
   [i imports IMPORT #{[sym str str]} "Tuples describing imports: [jar-symbol path-in-jar target-path]"]
