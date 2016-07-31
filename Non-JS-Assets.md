@@ -30,6 +30,8 @@ is meant to document and discuss ongoing efforts in this area.
 
 A minimal layer over the `sift` task above intended to take full paths as arguments.
 
+**WARNING** This will break as soon as multiple files from a single jar are imported. A fix is left as an exercise to the reader.
+
 ```clojure
 (deftask from-jars
   "Import files from jars (e.g. CLJSJS) and move them to the desired location in the fileset."
