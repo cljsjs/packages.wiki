@@ -58,7 +58,7 @@ var foo;
 
 ## Document the extern creation process
 
-It is useful to documentate the method you use to create the externs so that others will be able to update the extern if necessary. A good place for the documentation is the extern file itself.
+It is useful to document the method you use to create the externs so that others will be able to update the extern if necessary. A good place for the documentation is the extern file itself.
 
 Here are two examples:
 
