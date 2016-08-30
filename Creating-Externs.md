@@ -28,7 +28,7 @@ to be touched during optimization.
 An externs file is a normal Javascript file that only contains
 functions and variable *declarations*.  Declared functions have empty
 bodies.  Declared variables can be `var` statements without
-assignment, or a can be an object containing other variables and
+assignment, or can be an object containing other variables and
 functions.
 
 ```js
