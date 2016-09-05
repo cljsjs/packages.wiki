@@ -1,3 +1,5 @@
+### This is outdated please refer to the [full guide](https://github.com/cljsjs/packages/wiki/Creating-Externs)
+
 A CLJSJS package has a directory of the following format.  When creating one, you can copy
 one of the packages in this repo for reference.
 
