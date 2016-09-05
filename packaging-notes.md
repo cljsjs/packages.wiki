@@ -1,4 +1,4 @@
-### This is outdated please refer to the [full guide](https://github.com/cljsjs/packages/wiki/Creating-Externs).
+### This is outdated please refer to the [full guide](https://github.com/cljsjs/packages/wiki/Creating-Packages).
 
 ---
 
