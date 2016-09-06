@@ -113,6 +113,27 @@ Thus, the package task basically needs to be a program doing the following:
 - **minify** files from the target directory to another location in target
 - directory **generate** the deps.cljs
 
+The downloaded file is verified using an MD5 checksum, so you need to set this in the `package` boot task.
+
+On Mac OSX you can compute this with:
+
+```bash
+md5 <filename>
+```
+
+which will output something like the following:
+
+```
+MD5 (auth0.js) = 43772b02bb1fa878f253eda01d5ac77c
+```
+
+Then you can copy that string to the boot download task:
+
+```clojure
+(download :url (format "https://github.com/auth0/auth0.js/archive/v%s.zip" +lib-version+)
+          :checksum "43772b02bb1fa878f253eda01d5ac77c"
+```
+
 The [boot-cljsjs](https://github.com/cljsjs/boot-cljsjs) project
 aims to provide a comprehensive set of helpers to make the process
 described above as effortless as possible. Install boot by [following
