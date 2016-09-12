@@ -6,8 +6,7 @@ not too difficult.
 > different process. See [this discussion](https://github.com/cljsjs/packages/issues/28)
 
 The following list goes through the process, step-by-step.  If you
-encounter any problems, consider asking for help at `#clojurescript`
-on freenode or submitting an issue here.
+encounter any problems, consult [README](https://github.com/cljsjs/packages#for-information-and-help) for link to project discussion channel.
 
 ## 1. Fork this repository and create a branch
 
@@ -42,12 +41,13 @@ Add your externs file to the following location:
                     └── <library-name>.ext.js
 
 **Note:** In addition to your externs file, any additional assets
-(css, images) that ship with the JS library can be added to the
+(css, images) that ship with the JS library should be added to the
 common directory.
 
 ## 5. Add `build.boot` and `README.md` files
 
-These can be copied from existing packages to get started.
+**Consult existing library packages for examples.**
+Files can be copied from existing packages to get started.
 
 ### 5.1 `build.boot`
 
@@ -57,18 +57,13 @@ in the library's top-level directory.
 All builds should minimally contain the following:
 
 - Version vars:
-```
+```clj
 (def +lib-version+ "x.y.z")
 (def +version+ (str +lib-version+ "-0"))
 ```
 
 The names of vars should be these, as our build script uses simple regex to parse versions from build.boot files.
 The lib version should be exactly the same as version used by the library. You can use `+lib-version+` var to construct the URL to be downloaded. Cljsjs version (used for Clojars) is based on lib version with a build identifier appended.
-
-- a **pom file** `(task-options! pom {...})`
-- a **package task** `(deftask package [] ...)`
-
-See next step for details.
 
 ### 5.2 `README.md`
 
@@ -78,14 +73,10 @@ contain the following:
 - the package's name and a placeholder for the version number.
 - any specific instructions for its usage
 
-**Consult existing library packages for examples.**
-
 ## 6. Writing the `package` task
 
-After running the `package` task in any CLJSJS package, you should
-have a new `target` package directory looking like this:
+After running the `package` task in any CLJSJS package, the fileset contents should be as follows. You can check these by using `show --fileset` task or by writing fileset contents to a directory using `target` task.
 
-    target/
     ├── cljsjs
     │   └── <library-name>
     │       ├── common
@@ -109,73 +100,19 @@ File details:
 Thus, the package task basically needs to be a program doing the following:
 
 - **download** your library from a URL, verify checksum, and unzip if needed
-- **move** downloaded files to the target directory
-- **minify** files from the target directory to another location in target
-- directory **generate** the deps.cljs
+- **move** downloaded files to proper path
+- optionally **minify** files, if no minified files are available upstream
+- **generate** the deps.cljs
 
-The downloaded file is verified using an MD5 checksum, so you need to set this in the `package` boot task.
-
-On Mac OSX you can compute this with:
-
-```bash
-md5 <filename>
-```
-
-which will output something like the following:
-
-```
-MD5 (auth0.js) = 43772b02bb1fa878f253eda01d5ac77c
-```
-
-Then you can copy that string to the boot download task:
-
-```clojure
-(download :url (format "https://github.com/auth0/auth0.js/archive/v%s.zip" +lib-version+)
-          :checksum "43772b02bb1fa878f253eda01d5ac77c"
-```
-
-The [boot-cljsjs](https://github.com/cljsjs/boot-cljsjs) project
-aims to provide a comprehensive set of helpers to make the process
-described above as effortless as possible. Install boot by [following
-the instructions on the project homepage](https://github.com/boot-clj/boot),
-then run:
-
-    boot -d cljsjs/boot-cljsjs -h
-
-Boot will print all available tasks and the last section of tasks should
-contain tasks that belong to `boot-cljsjs`. It will look like this:
-
-    checksum                   No description provided.
-    deps-cljs                  Creates a deps.cljs file based on information in the files...
-    download                   No description provided.
-    minify                     Minifies .js and .css files based on their file extension
-    unzip                      No description provided.
-
-Using commands like `boot -d cljsjs/boot-cljsjs deps-cljs --help`
-you can print more information about each of those tasks.
-
-> Note that the `-d cljsjs/boot-cljsjs` is only neccessary if it's
-> not specified as a dependency by your `build.boot` file already.
-
-**Also ensure that `cljsjs/boot-cljsjs` is up to date by running `boot show -u`.**
+`download` task can verify the file using an MD5 checksum, to ensure the exactly same version is used to deploy the package as you intend. If the `:checksum` option is empty string or incorrect, and error containing the real MD5 checksum is displayed and you can use this to fix the value.
 
 ## 7. Install your package locally and try it out
 
-You can try to locally install your package now with the following command:
+You test the package by locally installing the package to your local Maven repository with the following command:
 
     boot package install target
 
-This will install the jar to your local `~/.m2` repository. The dependency
-information will be inserted into the packages README file. You can add that
-to the `:dependencies` vector in your `build.boot` or `project.clj`.
-Try to require it in a ClojureScript project (eg. `(:require cljsjs.react)`) and see that the expected
-global variables (eg. `js/React`) exist in the compiled build's
-page. For best results, test with both `{:optimizations :none}` and
-`{:optimizations :advanced}` compilations.
-
-> It's **really** important to run `boot package install`. The package
-> task downloads JavaScript files you want in the jar, thus if you omit
-> it those files will be missing in the jar.
+You can now use the package by depending on it on your project. To include the library in build artifact, you need to require provided namespaces from one of Cljs namespaces, e.g. `(:require cljsjs.react)`. To check that it is working as excpected, try accessing the variables defined by the library (e.g. `js/React`). To test the externs, you need to compile your app using `:advanced` optimizations.
 
 ## 8. Submit a Pull Request
 
