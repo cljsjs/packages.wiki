@@ -3,4 +3,4 @@
 3. Update externs (if the API has changed)
     - If the externs are generated, it is probably a good idea to always generate them between major and minor versions (major.minor.patch).
     - If the generated extern doesn't contain notes how it was generated, this is a good time to add those: https://github.com/cljsjs/packages/wiki/Creating-Externs#document-the-extern-creation-process
-4. Create a (pull request)[https://help.github.com/articles/creating-a-pull-request-from-a-fork/] from your fork
+4. Create a [pull request](https://help.github.com/articles/creating-a-pull-request-from-a-fork/) from your fork
