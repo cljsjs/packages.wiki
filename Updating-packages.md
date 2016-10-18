@@ -1,4 +1,4 @@
-1. Remember to make the changes against [up-to-date](https://help.github.com/articles/fork-a-repo/#keep-your-fork-synced) commit to avoid merge conflicts
+1. Remember to make the changes against [up-to-date](https://help.github.com/articles/syncing-a-fork/) commit to avoid merge conflicts
 2. Check library changelog or such for clues if the API has been changed
 3. Update externs (if the API has changed)
     - If the externs are generated, it is probably a good idea to always generate them between major and minor versions (major.minor.patch).
