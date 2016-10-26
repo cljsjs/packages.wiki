@@ -4,8 +4,7 @@ any support for non-JavaScript files like CSS files and images.
 Many JavaScript libraries depend on additional assets like CSS and
 images.
 
-Currently there is no predefined way to solve this problem. This page
-is meant to document some solutions to this.
+This page documents some approaches to using these CSS or images files in your application.
 
 ## Importing using Less/Sass compiler
 
@@ -31,7 +30,7 @@ Sass4clj will inline the css file contents if you do not include `.css` file ext
 
 ## Ring middleware
 
-To serve files so that you can refer to them from `script` tags or such, one can use 
+To serve files so that you can refer to them from e.g. `script` or `img`, one can use 
 [Ring-cljsjs](https://github.com/Deraen/ring-cljsjs)
 
 ## Boot task
