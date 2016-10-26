@@ -71,4 +71,5 @@ Sass4clj will inline the css file contents if you do not include `.css` file ext
 
 ## Ring middleware
 
+To serve files so that you can refer to them from `script` tags or such, one can use 
 [Ring-cljsjs](https://github.com/Deraen/ring-cljsjs)
