@@ -51,11 +51,11 @@ A minimal layer over the `sift` task above intended to take full paths as argume
 
 [less4clj](https://github.com/Deraen/less4clj) and [sass4clj](https://github.com/Deraen/sass4clj) can import files directly from classpath. This makes it easy to embed files from jar dependencies in CSS.
 
+To find the correct file path check the build.boot file for packages or inspect the jar file, e.g. by opening the jar file in you local maven repo (`~/.m2/repo`) with archive file manager.
+
 ### Less
 
 To inline the css file contents one can use `(inline)` import directive: http://lesscss.org/features/#import-directives-feature.
-
-To find the correct file path check the build.boot file for packages or inspect the jar file, e.g. by opening the jar file in you local maven repo (`~/.m2/repo`) with archive file manager.
 
 ```less
 @import (inline) "cljsjs/production/fixed-data-table.min.inc.css";
