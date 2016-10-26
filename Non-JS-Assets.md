@@ -66,7 +66,7 @@ To find the correct file path check the build.boot file for packages or inspect 
 Sass4clj will inline the css file contents if you do not include `.css` file extension in the import path. Including the file extension would result in css `@import` rule being written.
 
 ```sass
-@import (inline) "cljsjs/production/fixed-data-table.min.inc";
+@import "cljsjs/production/fixed-data-table.min.inc";
 ```
 
 ## Ring middleware
