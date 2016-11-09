@@ -35,7 +35,7 @@ To use this package from ClojureScript, you might do something like this:
 (defn convert-to-html [markdown]
   ;; note the syntax below: js/VarFromExternsFile.property
   ;; the dot on the end is the usual Clojure interop syntax: (Constructor. constructor-arg constructor-arg)
-  (let [converter (js/Showdown.converter.)]    
+  (let [converter (js/showdown.Converter.)]    
     ;; methods you call will generally need to be called out as prototype values in the externs
     (.makeHtml converter markdown)))
 ```
