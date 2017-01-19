@@ -65,6 +65,7 @@ Here are two examples:
 - [react-grid-layout extern](https://github.com/cljsjs/packages/blob/master/react-grid-layout/resources/cljsjs/react-grid-layout/common/react-grid-layout.ext.js
 ) created using generator
 - [bcrypt extern](https://github.com/cljsjs/packages/blob/master/bcrypt/resources/cljsjs/bcrypt/common/bcrypt.ext.js) from upstream project but modified
+- [moment extern](https://github.com/cljsjs/packages/blob/2015d0801a97ff11cedcb99807edcaa99c1050e0/moment/resources/cljsjs/common/moment.ext.js#L254) is good example of auto generated and manually written parts
 
 ## Examples
 
