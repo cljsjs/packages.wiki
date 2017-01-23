@@ -1,4 +1,4 @@
-<img src="https://dl.dropboxusercontent.com/u/453692/cljsjs-logo.png"
+<img src="https://avatars0.githubusercontent.com/u/10067086?v=3&s=200"
   alt="CLJSJS logo" align="right" />
 
 CLJSJS is an effort to package Javascript libraries to be able to use
