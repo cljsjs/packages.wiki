@@ -75,7 +75,7 @@ contain the following:
 
 ## 6. Writing the `package` task
 
-After running the `package` task in any CLJSJS package, the fileset contents should be as follows. You can check these by using `show --fileset` task or by writing fileset contents to a directory using `target` task.
+After running the `package` task in any CLJSJS package, the fileset contents should be as follows. You can check these by using `show --fileset` task or by writing fileset contents to a directory using `target` task. So the command `boot package show --fileset` will output something like:
 
     ├── cljsjs
     │   └── <library-name>
