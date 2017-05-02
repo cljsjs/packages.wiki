@@ -5,4 +5,5 @@
 1. [[Creating Externs]]
 1. [[Non JS Assets]]
 1. [[Extern only Packages]]
+1. [[Foreign library dependencies]]
 1. [[Rules]]
