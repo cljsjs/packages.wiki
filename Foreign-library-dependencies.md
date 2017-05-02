@@ -32,3 +32,4 @@ When writing `deps.cljs` directly:
 ## Notes
 
 - Not all React libs depend on both React and React-DOM
+- There are existing packages that do not have dependencies or foreign-lib requires set, so you might be pointed here when updating a package
