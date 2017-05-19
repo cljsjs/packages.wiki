@@ -78,7 +78,7 @@ Here are two examples:
 - [moment externs](https://github.com/cljsjs/packages/blob/master/moment/resources/cljsjs/common/moment.ext.js)
 - [openlayers externs](https://github.com/cljsjs/packages/blob/master/openlayers/resources/cljsjs/common/openlayers.ext.js)
 - [pikaday externs](https://github.com/cljsjs/packages/blob/master/pikaday/resources/cljsjs/common/pikaday.ext.js)
-- [react externs](https://github.com/cljsjs/packages/blob/master/react/resources/cljsjs/common/react.ext.js)
+- [react externs](https://github.com/cljsjs/packages/blob/master/react/resources/cljsjs/react/common/react.ext.js)
 
 ## Extra Resources
 
