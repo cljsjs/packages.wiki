@@ -82,8 +82,7 @@ Here are two examples:
 
 ## Extra Resources
 
-- [Using Javascript libraries in ClojureScript]([A thorough guide to ClojureScript compilation, include externs](http://lukevanderhart.com/2011/09/30/using-javascript-and-clojurescript.html)
-)
+- [Using Javascript libraries in ClojureScript(A thorough guide to ClojureScript compilation, include externs)](http://lukevanderhart.com/2011/09/30/using-javascript-and-clojurescript.html)
 - [Advanced Compilation and Externs](https://developers.google.com/closure/compiler/docs/api-tutorial3#externs)
 - [Annotating Javascript for the Closure Compiler](https://developers.google.com/closure/compiler/docs/js-for-compiler)
 - [Externs for Common Libraries](https://github.com/google/closure-compiler/wiki/Externs-For-Common-Libraries)
