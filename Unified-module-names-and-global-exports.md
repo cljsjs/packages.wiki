@@ -38,4 +38,5 @@ In this case, `react` namespace should be mapped to `React` JS global.
 
 ## Notes
 
-It is possible changes in ClojureScript will allow skipping some of these changes: https://dev.clojure.org/jira/browse/CLJS-2331
+- It is possible changes in ClojureScript will allow skipping some of these changes: https://dev.clojure.org/jira/browse/CLJS-2331
+- Currently, I think it best that if package uses non-prefixed requires, like `react`, it should also provide foreign-lib without the prefix
