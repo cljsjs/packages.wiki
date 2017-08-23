@@ -2,7 +2,7 @@ ClojureScript is now supports [using Node Modules](https://clojurescript.org/new
 
 ## Naming foreign-libs
 
-When using Node Modules, e.g. React is referred just by the npm package name: `(:require [react])`. If libraries start to use this, they won't work with React anymore.
+When using Node Modules, e.g. React is referred just by the npm package name: `(:require [react])`. If libraries start to use this, they won't work with Cljsjs packages anymore.
 
 **Solution:** Cljsjs packages can provide a foreign-lib matching the npm name:
 
