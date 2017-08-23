@@ -1,0 +1,41 @@
+ClojureScript is now supports [using Node Modules](https://clojurescript.org/news/2017-07-12-clojurescript-is-not-an-island-integrating-node-modules). Unfortunately if a library uses existing Cljsjs packages, by requiring `cljsjs.react` or similar foreign-lib, and accessing JS globals like `js/React`, it is not possible to use Node Modules with this library.
+
+## Naming foreign-libs
+
+When using Node Modules, e.g. React is referred just by the npm package name: `(:require [react])`. If libraries start to use this, they won't work with React anymore.
+
+**Solution:** Cljsjs packages can provide a foreign-lib matching the npm name:
+
+```
+{:file "cljsjs/react/development/react.inc.js"
+ :provides ["react"]
+ :file-min "cljsjs/react/production/react.min.inc.js"}
+```
+
+The deps.cljs can still contain also a foreign-lib entry with the old `cljsjs.*` name, for compatibility with old code: https://github.com/cljsjs/packages/blob/master/react/resources/react-deps.cljs
+
+## Global-exports
+
+Being able to require foreign libs with the same name alone is not enough, as foreign-libs have been accessed through the global objects, and Node module code is accessed like Cljs or Closure code:
+
+```
+(ns example
+  (:require [react :as react]))
+
+(react/createElement ...)
+```
+
+This is why [:global-exports](https://clojurescript.org/news/2017-07-30-global-exports) was created. Using this option, the foreign-lib can define what globals it exports and Cljs compiler can generate proper JS code when the foreign-lib is used like above.
+
+```
+{:file "cljsjs/react/development/react.inc.js"
+ :provides ["react"]
+ :global-exports {react React}
+ :file-min "cljsjs/react/production/react.min.inc.js"}
+```
+
+In this case, `react` namespace should be mapped to `React` JS global.
+
+## Notes
+
+It is possible changes in ClojureScript will allow skipping some of these changes: https://dev.clojure.org/jira/browse/CLJS-2331
