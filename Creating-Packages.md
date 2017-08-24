@@ -14,8 +14,11 @@ You'll do your work in this branch in order to submit the package later.
 
 ## 2. Find the library's source code
 
-This will usually be via a service like GitHub, CDNJS or the
-library's homepage. A zip file with the source is fine.
+1. Best place is the official browserified files from npm package, often under `dist/`, these can be downloaded from unpkg, e.g. https://unpkg.com/react-datepicker@0.53.0/dist/
+2. Links from libraries homepage
+3. Cdnjs
+4. Archive file from Github
+5. As last option, one can download the source and build browserified code using `webpack` or other tools (using official files is less error prone and simpler).
 
 ## 3. Create a directory structure for the package
 
