@@ -12,7 +12,13 @@ When using Node Modules, e.g. React is referred just by the npm package name: `(
  :file-min "cljsjs/react/production/react.min.inc.js"}
 ```
 
-The deps.cljs can still contain also a foreign-lib entry with the old `cljsjs.*` name, for compatibility with old code: https://github.com/cljsjs/packages/blob/master/react/resources/react-deps.cljs
+The foreign-lib entry can also provide the old `cljsjs.*` name, for compatibility with old code: https://github.com/cljsjs/packages/blob/master/react/resources/react-deps.cljs
+
+```
+  :provides ["react" "cljsjs.react"]
+```
+
+When depending on this foreign-lib from other foreign-libs, it is probably the best to depend only on the new name: `:requires ["react"]`.
 
 ## Global-exports
 
