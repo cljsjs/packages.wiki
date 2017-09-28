@@ -102,17 +102,19 @@ File details:
 
 Thus, the package task basically needs to be a program doing the following:
 
-- **download** your library from a URL, verify checksum, and unzip if needed
+- **download** your library from a URL, and unzip if needed
 - **move** downloaded files to proper path
 - optionally **minify** files, if no minified files are available upstream
 - **generate** the deps.cljs
-
-`download` task can verify the file using an MD5 checksum, to ensure the exactly same version is used to deploy the package as you intend. If the `:checksum` option is empty string or incorrect, and error containing the real MD5 checksum is displayed and you can use this to fix the value.
+- **validate checksums** 
 
 `deps-cljs` only knows how to generate `deps.cljs` file for simple single file libraries. If you need something else, consult for example following examples:
 
 - Simple deps.cljs: https://github.com/cljsjs/packages/blob/master/preact-compat/resources/deps.cljs
 - Additional entries generated using custom task: https://github.com/cljsjs/packages/blob/master/highlight/build.boot#L25-L41
+
+`validate-checksums` can check file checksums against `boot-cljsjs-checksums.edn` file in the working directory.
+Task will automatically ask the user if the file should be updated if the checksums don't match with the current checksum file. Checksum validation ensures that CI will download exactly the same files as intended. (And also forces the user to run package task locally, to validate it works.)
 
 ## 7. Install your package locally and try it out
 
