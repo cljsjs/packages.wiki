@@ -1,4 +1,4 @@
-ClojureScript is now supports [using Node Modules](https://clojurescript.org/news/2017-07-12-clojurescript-is-not-an-island-integrating-node-modules). Unfortunately if a library uses existing Cljsjs packages, by requiring `cljsjs.react` or similar foreign-lib, and accessing JS globals like `js/React`, it is not possible to use Node Modules with this library.
+ClojureScript now supports [using Node Modules](https://clojurescript.org/news/2017-07-12-clojurescript-is-not-an-island-integrating-node-modules). Unfortunately if a library uses existing Cljsjs packages, by requiring `cljsjs.react` or similar foreign-lib, and accessing JS globals like `js/React`, it is not possible to use Node Modules with this library.
 
 ## Naming foreign-libs
 
