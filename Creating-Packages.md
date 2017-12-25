@@ -129,3 +129,7 @@ You can now use the package by depending on it on your project. To include the l
 That's it! Thank you for making the effort! Please do open issues
 if you have any suggestions how to improve the packaging process or
 have other ideas you'd like to discuss.
+
+## (optional) Update CODEOWNERS file
+
+If you are prepared to provide support (i.e. prepared to provide updates when package updates or users ask for them) for the package, you can add the package folder and your Github handle to [CODEOWNERS](https://github.com/cljsjs/packages/blob/master/CODEOWNERS) -file.
