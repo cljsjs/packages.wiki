@@ -5,7 +5,7 @@
 4. Check library changelog or such for clues if the API has been changed
     - Update externs (if the API has changed)
         - If the externs are generated, it is probably a good idea to always generate them between major and minor versions (major.minor.patch).
-        - If the generated extern doesn't contain notes how it was generated, this is a good time to add those: https://github.com/cljsjs/packages/wiki/Creating-Externs#document-the-extern-creation-process
+        - If the generated extern doesn't contain notes how it was generated, this is a good time [add documentation](https://github.com/cljsjs/packages/wiki/Creating-Externs#document-the-extern-creation-process)
 6. [Run package script locally](https://github.com/cljsjs/packages/wiki/Creating-Packages#7-install-your-package-locally-and-try-it-out) and test the package
     - If package uses latest Boot-cljsjs, also remember to commit `boot-cljsjs-checksum.edn` file
 6. Commit with a message adhering to these [guidelines]
