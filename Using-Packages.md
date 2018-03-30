@@ -30,7 +30,7 @@ To use this package from ClojureScript, you might do something like this:
 
 ```clojure
 (ns my.name.space
-  (:require [cljsjs.showdown])      ; note, no :as or :refer here
+  (:require [cljsjs.showdown]))      ; note, no :as or :refer here
 
 (defn convert-to-html [markdown]
   ;; note the syntax below: js/VarFromExternsFile.property
