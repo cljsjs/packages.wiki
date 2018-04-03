@@ -17,13 +17,13 @@ Enjoy using cljsjs packages!
 JavaScript packages do not expose Clojure namespaces. The names which are exposed in the projects externs file will be available in the `js` namespace after the package is required. So for instance, the `cljsjs/showdown` package's [externs.js file](https://github.com/cljsjs/packages/blob/master/showdown/resources/cljsjs/showdown/common/showdown.ext.js) currently looks like this:
 
 ```javascript
-var Showdown = {
+var showdown = {
     "extensions": function () {},
     "forEach": function () {},
     "converter": function () {}
 };
 
-Showdown.converter.prototype.makeHtml = function () {};
+showdown.Converter.prototype.makeHtml = function () {};
 ```
 
 To use this package from ClojureScript, you might do something like this:
