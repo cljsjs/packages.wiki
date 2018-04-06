@@ -68,6 +68,8 @@ All builds should minimally contain the following:
 The names of vars should be these, as our build script uses simple regex to parse versions from build.boot files.
 The lib version should be exactly the same as version used by the library. You can use `+lib-version+` var to construct the URL to be downloaded. Cljsjs version (used for Clojars) is based on lib version with a build identifier appended.
 
+If the library depends on other JS libs packaged on Cljsjs, you should also [declare the dependencies](./Foreign-library-dependencies).
+
 ### 5.2 `README.md`
 
 This file should reside in the library's top-level directory and
