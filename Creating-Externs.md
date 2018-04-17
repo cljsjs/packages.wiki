@@ -94,7 +94,7 @@ Here are two examples:
 
 ## Tricks
 
-If externs generated are empty:
+If generated externs are empty:
 
 ```js
 var Plyr = function () {};
