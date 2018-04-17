@@ -92,6 +92,26 @@ Here are two examples:
 - [Generator written in ClojureScript](https://github.com/jmmk/javascript-externs-generator) (recommended)
 - [Generate externs automatically](http://www.dotnetwise.com/Code/Externs/index.html)
 
+## Tricks
+
+If externs generated are empty:
+
+```js
+var Plyr = function () {};
+```
+
+It is possible that it is possible to generate externs from the object instance, instead of the class instead. Instantiate object in console and try generating externs for that instead. Open browser dev console, select `sandbox` frame and evaluate e.g. `PlyrFoo = new Plyr("#player");`. Then you might be able to generate externs:
+
+```js
+var PlyrFoo = {
+  "captions": {
+    "active": {},
+    "currentTrack": {}
+  },
+  ...
+};
+```
+
 ## Open Questions
 
 - How are some of the cljsjs package externs generated with so many annotations?
