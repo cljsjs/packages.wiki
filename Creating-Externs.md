@@ -100,7 +100,7 @@ If generated externs are empty:
 var Plyr = function () {};
 ```
 
-It is possible that it is possible to generate externs from the object instance, instead of the class instead. Instantiate object in console and try generating externs for that instead. Open browser dev console, select `sandbox` frame and evaluate e.g. `PlyrFoo = new Plyr("#player");`. Then you might be able to generate externs:
+It is possible that it is possible to generate externs from the object instance, instead of the class. Instantiate object in console and try generating externs for that instead. Open browser dev console, select `sandbox` frame and evaluate e.g. `PlyrFoo = new Plyr("#player");`. Then you might be able to generate externs:
 
 ```js
 var PlyrFoo = {
