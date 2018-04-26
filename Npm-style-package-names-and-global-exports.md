@@ -46,6 +46,11 @@ In this case, `react` namespace should be mapped to `React` JS global.
 
 Using these npm-style names is important when creating Cljsjs packages you are going to use from Cljs libraries. For example [Reagent](https://github.com/reagent-project/reagent) and [Re-frame-10x](https://github.com/Day8/re-frame-10x). Using npm-style names ensures the library users are able to use the library both with Cljsjs packages, and Node packages using both ClojureScript Node package support and [Shadow-CLJS](https://github.com/thheller/shadow-cljs).
 
+## Examples
+
+- Create-react-class, simple single name foreign-lib: https://github.com/cljsjs/packages/blob/master/create-react-class/build.boot#L25-L27
+- Highlight.js, multiple names provided: https://github.com/cljsjs/packages/blob/master/highlight/build.boot#L28-L35 (only main name uses global-exports, other names don't export anything)
+
 ## Notes
 
 - It is possible changes in ClojureScript will allow skipping some of these changes: https://dev.clojure.org/jira/browse/CLJS-2331
