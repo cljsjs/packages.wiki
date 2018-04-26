@@ -7,4 +7,4 @@
 1. [[Extern only Packages]]
 1. [[Foreign library dependencies]]
 1. [[Rules]]
-1. [[Unified module names and global exports]]
+1. [[Npm style package names and global exports]]
