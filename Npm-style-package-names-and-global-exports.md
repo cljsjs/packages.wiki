@@ -1,8 +1,8 @@
-ClojureScript now supports [using Node Modules](https://clojurescript.org/news/2017-07-12-clojurescript-is-not-an-island-integrating-node-modules). Unfortunately if a library uses existing Cljsjs packages, by requiring `cljsjs.react` or similar foreign-lib, and accessing JS globals like `js/React`, it is not possible to use Node Modules with this library.
+ClojureScript now supports [using Node Modules](https://clojurescript.org/news/2017-07-12-clojurescript-is-not-an-island-integrating-node-modules). Unfortunately if a library uses existing Cljsjs packages, and requires `cljsjs.react` or similar foreign-lib, and accessing JS globals like `js/React`, it is not possible to use Node Modules with the library.
 
 ## Naming foreign-libs
 
-When using Node Modules, e.g. React is referred just by the npm package name: `(:require [react])`. If libraries start to use this, they won't work with Cljsjs packages anymore.
+When using Node Modules, e.g. React is referred just by the npm package name: `(:require [react])`. If libraries start to use this, the library won't work with (old) Cljsjs packages.
 
 **Solution:** Cljsjs packages can provide a foreign-lib matching the npm name:
 
@@ -18,11 +18,11 @@ The foreign-lib entry can also provide the old `cljsjs.*` name, for compatibilit
   :provides ["react" "cljsjs.react"]
 ```
 
-When depending on this foreign-lib from other foreign-libs, it is probably the best to depend only on the new name: `:requires ["react"]`.
+When other foreign-libs (like `react-dom`) depend on this package, it is best to depend on the new name: `:requires ["react"]`. ClojureScript should only include a JS file once in the build, even if the same file is accessed by several names (e.g. both `react` and `cljsjs.react` are required).
 
 ## Global-exports
 
-Being able to require foreign libs with the same name alone is not enough, as foreign-libs have been accessed through the global objects, and Node module code is accessed like Cljs or Closure code:
+Being able to require foreign libs with the same name alone is not enough, as JS libraries have been accessed through the global objects, and Node Package code is accessed through alias, like with Cljs or Closure JS code:
 
 ```
 (ns example
@@ -31,7 +31,7 @@ Being able to require foreign libs with the same name alone is not enough, as fo
 (react/createElement ...)
 ```
 
-This is why [:global-exports](https://clojurescript.org/news/2017-07-30-global-exports) was created. Using this option, the foreign-lib can define what globals it exports and Cljs compiler can generate proper JS code when the foreign-lib is used like above.
+This is why [:global-exports](https://clojurescript.org/news/2017-07-30-global-exports) was created. Using this option, the foreign-lib can create pseudo namespace and define which global it should refer to. Cljs compiler can then generate proper JS code when the foreign-lib is used like above.
 
 ```
 {:file "cljsjs/react/development/react.inc.js"
@@ -40,7 +40,7 @@ This is why [:global-exports](https://clojurescript.org/news/2017-07-30-global-e
  :file-min "cljsjs/react/production/react.min.inc.js"}
 ```
 
-In this case, `react` namespace should be mapped to `React` JS global.
+In this case, `react` namespace will be mapped to `React` JS object.
 
 ## Importance for Cljs libraries
 
