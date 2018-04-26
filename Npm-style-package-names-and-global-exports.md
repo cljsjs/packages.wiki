@@ -22,7 +22,7 @@ When other foreign-libs (like `react-dom`) depend on this package, it is best to
 
 ## Global-exports
 
-Being able to require foreign libs with the same name alone is not enough, as JS libraries have been accessed through the global objects, and Node Package code is accessed through alias, like with Cljs or Closure JS code:
+Being able to require foreign libs with the same name alone is not enough, as JS libraries have been accessed through global JS objects, and Node Package code is accessed through alias, similar to ClojureScript namespaces or Closure JS code:
 
 ```
 (ns example
