@@ -8,5 +8,5 @@
         - If the generated extern doesn't contain notes how it was generated, this is a good time [add documentation](https://github.com/cljsjs/packages/wiki/Creating-Externs#document-the-extern-creation-process)
 6. [Run package script locally](https://github.com/cljsjs/packages/wiki/Creating-Packages#7-install-your-package-locally-and-try-it-out) and test the package
     - If package uses latest Boot-cljsjs, also remember to commit `boot-cljsjs-checksum.edn` file
-6. Commit with a message adhering to these [guidelines]
+6. Commit with a message adhering to these [guidelines](https://github.com/cljsjs/packages/blob/master/CONTRIBUTING.md#commit-messages)
 6. Create a [pull request](https://help.github.com/articles/creating-a-pull-request-from-a-fork/) from your fork
