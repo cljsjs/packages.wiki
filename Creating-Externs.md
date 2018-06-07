@@ -60,7 +60,7 @@ var foo;
 
 It is useful to document the method you use to create the externs so that others will be able to update the extern if necessary. A good place for the documentation is the extern file itself.
 
-Here are two examples:
+Here are some examples:
 
 - [react-grid-layout extern](https://github.com/cljsjs/packages/blob/master/react-grid-layout/resources/cljsjs/react-grid-layout/common/react-grid-layout.ext.js
 ) created using generator
