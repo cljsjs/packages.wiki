@@ -22,7 +22,7 @@ You'll do your work in this branch in order to submit the package later.
 
 ## 3. Create a directory structure for the package
 
-Use the library's name (without "js" or ".js") as the top-level
+Use the library's name as the top-level
 directory and create the following directory structure:
 
     └── resources
