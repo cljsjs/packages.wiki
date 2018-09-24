@@ -30,6 +30,8 @@ directory and create the following directory structure:
             └── <library-name>
                 └── common
 
+Folder name, Cljsjs artifact name and foreign-lib names should match the librarys name e.g. on npm.
+
 ## 4. Add an externs file for the library
 
 If you aren't familiar with externs, read about [what they are and how
