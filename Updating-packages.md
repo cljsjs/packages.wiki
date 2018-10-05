@@ -1,6 +1,6 @@
 1. Remember to make the changes against your [up-to-date fork](https://help.github.com/articles/syncing-a-fork/) to avoid merge conflicts
 2. Create a topic branch for your library rather than using the master branch
-3. [Edit](https://github.com/cljsjs/packages/wiki/Creating-Packages#5-add-buildboot-and-readmemd-files) the files
+3. Update package version
     - If the upstream library has updated, update the `+lib-version+` on `build.boot` and set the build identifier part of `+version+` var (the part after dash) back to zero.
     - If you are only changing the Cljsjs packaging part, like externs, increment the build identifier.
 4. Check library changelog or such for clues if the API has been changed
