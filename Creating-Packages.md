@@ -110,7 +110,7 @@ Thus, the package task basically needs to be a program doing the following:
 - **move** downloaded files to proper path
 - optionally **minify** files, if no minified files are available upstream
 - **generate** the deps.cljs
-- **validate checksums** 
+- call **validate** task (this will validate checksums, deps.cljs file and that the JS files can be parsed by Google Closure)
 
 `deps-cljs` only knows how to generate `deps.cljs` file for simple single file libraries. If you need something else, consult for example following examples:
 
